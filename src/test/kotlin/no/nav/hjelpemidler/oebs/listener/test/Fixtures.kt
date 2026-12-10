@@ -31,6 +31,7 @@ class OrdrelinjeOebsJsonBuilder {
     var hjelpemiddeltype: String = "Hjelpemiddel"
     var antall: String = "1"
     var fnrBruker: String = "XXXXXXXXXXX"
+    var sendtTilAdresse: String = ""
     var sistOppdatert: String = LocalDateTime.now().toString()
     var førsteGangsUtlån: String? = null
     var førsteTransaksjonsDato: String? = null
@@ -56,7 +57,7 @@ class OrdrelinjeOebsJsonBuilder {
           "LineNumber": "1",
           "ShipmentNumber": "1",
           "CategoryDescription": "",
-          "SendTilAddresse1": "",
+          "SendTilAddresse1": "$sendtTilAdresse",
           "OrderedItem": "$artikkelnr",
           "SerieNummerListe": $serienumre,
           "CategoryNum": "",

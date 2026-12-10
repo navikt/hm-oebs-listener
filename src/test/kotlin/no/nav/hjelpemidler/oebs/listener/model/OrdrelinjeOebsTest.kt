@@ -131,6 +131,29 @@ class OrdrelinjeOebsTest {
         result[1].antallUtlån shouldBe 1
     }
 
+    @Test
+    fun `toString maskerer fødselsnummer og privat adresse`() {
+        val result =
+            lagOrdrelinje {
+                fnrBruker = "12345678910"
+                sendtTilAdresse = "Privatveien 1"
+            }.toString()
+
+        result.contains("12345678910") shouldBe false
+        result.contains("Privatveien 1") shouldBe false
+        result.contains("MASKERT") shouldBe true
+    }
+
+    @Test
+    fun `toString maskerer ikke kommunal mottaksadresse`() {
+        val result =
+            lagOrdrelinje {
+                sendtTilAdresse = "0301 Oslo kommune"
+            }.toString()
+
+        result.contains("0301 Oslo kommune") shouldBe true
+    }
+
     private fun lagOrdrelinje(
         block: OrdrelinjeOebsJsonBuilder.() -> Unit = {
         },

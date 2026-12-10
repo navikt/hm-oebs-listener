@@ -153,7 +153,9 @@ private suspend fun hotsakOrdrelinjeOK(ordrelinje: OrdrelinjeOebs): Boolean {
         val message = jsonMapper.writerWithDefaultPrettyPrinter().writeValueAsString(ordrelinje)
         log.teamWarn { "Vedtak Hotsak-melding med manglende informasjon: '$message'" }
         Slack.post(
-            text = "*${Environment.current}* - Manglende felt i Hotsak OeBS ordrelinje: ```$message```",
+            text =
+                "*${Environment.current}* - Manglende felt i Hotsak OeBS ordrelinje med " +
+                    "oebsId: ${ordrelinje.oebsId}, saksnummer: '${ordrelinje.hotSakSaksnummer}'",
             channel = "#digihot-hotsak-varslinger-dev",
         )
         return false

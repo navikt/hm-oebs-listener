@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty
 import io.github.oshai.kotlinlogging.KotlinLogging
+import no.nav.hjelpemidler.serialization.jackson.jsonMapper
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -112,6 +113,18 @@ data class OrdrelinjeOebs(
         @JsonIgnore get() {
             return !saksblokkOgSaksnr.isNullOrBlank() && vedtaksdato != null && fnrBruker.isNotBlank()
         }
+
+    /**
+     * Maskerer fødselsnummer og adresse, med mindre adressen er et kommunalt mottak (starter med kommunenummer).
+     */
+    override fun toString(): String {
+        val maskert =
+            copy(
+                fnrBruker = "MASKERT",
+                sendtTilAdresse = if (sendtTilAdresse.take(4).toIntOrNull() == null) "MASKERT" else sendtTilAdresse,
+            )
+        return "OrdrelinjeOebs(${jsonMapper.writeValueAsString(maskert)})"
+    }
 
     fun fiksTommeSerienumre(): OrdrelinjeOebs = copy(serienumre = serienumre?.map { it.trim() }?.filter { it != "" })
 
