@@ -41,7 +41,7 @@ spotless {
 testing {
     suites {
         val test by getting(JvmTestSuite::class) {
-            useKotlinTest(libs.versions.kotlin.asProvider())
+            useKotlinTest(libs.versions.kotlin)
             dependencies {
                 implementation(libs.hotlibs.test)
                 implementation(libs.kotest.assertions.json)

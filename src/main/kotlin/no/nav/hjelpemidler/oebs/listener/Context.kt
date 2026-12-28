@@ -1,6 +1,6 @@
 package no.nav.hjelpemidler.oebs.listener
 
-import no.nav.hjelpemidler.kafka.sendAsync
+import no.nav.hjelpemidler.kafka.sendAndAwait
 import no.nav.hjelpemidler.serialization.jackson.jsonMapper
 import org.apache.kafka.clients.producer.Producer
 import org.apache.kafka.clients.producer.ProducerRecord
@@ -15,7 +15,7 @@ class Context(
         key: String,
         message: T,
     ) {
-        producer.sendAsync(
+        producer.sendAndAwait(
             ProducerRecord(topic, key, jsonMapper.writeValueAsString(message)),
         )
     }

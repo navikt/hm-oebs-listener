@@ -3,6 +3,7 @@ package no.nav.hjelpemidler.oebs.listener
 import com.fasterxml.jackson.annotation.JsonValue
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.client.call.body
+import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -14,7 +15,7 @@ import no.nav.hjelpemidler.http.createHttpClient
 object Ntfy {
     private val log = KotlinLogging.logger {}
     private val client =
-        createHttpClient {
+        createHttpClient(CIO) {
             expectSuccess = true
         }
 

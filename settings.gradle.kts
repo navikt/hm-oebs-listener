@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
     versionCatalogs {
         create("libs") {
-            from("no.nav.hjelpemidler:katalog:26.267.095416")
+            from("no.nav.hjelpemidler:katalog:26.362.085757")
         }
     }
 }
